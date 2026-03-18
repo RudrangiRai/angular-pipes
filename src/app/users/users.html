@@ -1,0 +1,32 @@
+<div class="container">
+
+<h2>Angular Pipes Demo</h2>
+
+<input
+  type="text"
+  placeholder="Search user..."
+  [(ngModel)]="searchText"
+>
+
+<br><br>
+
+<ul>
+  <li *ngFor="let user of users | filter:searchText">
+
+    <strong>{{ user.name | uppercase }}</strong>
+
+    <br>
+    Age: {{ user.age }}
+
+    <br>
+    Salary: {{ user.salary | currency:'INR' }}
+
+    <br>
+    Joined: {{ today | date:'mediumDate' }}
+
+    <hr>
+
+  </li>
+</ul>
+
+</div>
